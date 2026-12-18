@@ -1,4 +1,5 @@
 import content from './content.js'
+import Waitlist from './components/Waitlist.jsx'
 import './App.css'
 
 function SectionHeading({ eyebrow, title, description, headingId, centered = false }) {
@@ -44,7 +45,7 @@ function App() {
               {content.hero.title.map((line) => <span key={line}>{line}</span>)}
             </h1>
             <p className="hero__description">{content.hero.description}</p>
-            <a className="button button--primary" href="#how-it-works">
+            <a className="button button--primary" href="#waitlist">
               {content.hero.cta}
               <span className="button__arrow" aria-hidden="true">↗</span>
             </a>
@@ -161,21 +162,7 @@ function App() {
           </div>
         </section>
 
-        <section
-          className="waitlist-section section-shell"
-          id={content.waitlist.id}
-          aria-labelledby="waitlist-title"
-        >
-          <div className="waitlist-card">
-            <span className="waitlist-card__decoration" aria-hidden="true">P</span>
-            <p className="eyebrow eyebrow--light">{content.waitlist.eyebrow}</p>
-            <h2 id="waitlist-title">{content.waitlist.title}</h2>
-            <p className="waitlist-card__description">{content.waitlist.description}</p>
-            <button className="button button--disabled" type="button" disabled>
-              {content.waitlist.status}
-            </button>
-          </div>
-        </section>
+        <Waitlist />
       </main>
 
       <footer className="site-footer">

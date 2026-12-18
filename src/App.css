@@ -9,6 +9,8 @@
   --surface-soft: #f5f8f5;
   --line: #e2eae5;
   --accent: #d7ed9f;
+  --danger: #a73535;
+  --danger-light: #ffd3cb;
   --shadow-card: 0 18px 48px rgba(27, 57, 46, 0.1);
   --shadow-float: 0 12px 30px rgba(27, 57, 46, 0.12);
   --shadow-button: 0 8px 18px rgba(47, 122, 104, 0.18);
@@ -782,14 +784,85 @@ main {
   word-break: keep-all;
 }
 
-.button--disabled,
-.button--disabled:disabled {
+.waitlist-form {
   position: relative;
-  min-height: 48px;
+  z-index: 1;
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.waitlist-form__label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.waitlist-form__controls {
+  display: flex;
+  gap: 10px;
+}
+
+.waitlist-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  flex: 1;
+  padding: 0 18px;
+  border: 1px solid var(--surface);
+  border-radius: 999px;
   background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.waitlist-form input::placeholder {
+  color: var(--muted);
+}
+
+.waitlist-form input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.waitlist-form input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.waitlist-form__submit {
+  min-height: 54px;
+  flex: 0 0 auto;
+  background: var(--accent);
   color: var(--primary-dark);
-  cursor: not-allowed;
-  opacity: 0.76;
+  cursor: pointer;
+}
+
+.waitlist-form__submit:hover {
+  transform: translateY(-2px);
+}
+
+.waitlist-form__feedback,
+.waitlist-form__count {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.waitlist-form__feedback--error {
+  color: var(--danger-light);
+}
+
+.waitlist-form__feedback--success,
+.waitlist-form__count {
+  color: var(--surface);
+}
+
+.waitlist-form__count {
+  margin-top: 20px;
+  opacity: 0.82;
 }
 
 .site-footer {
@@ -1033,6 +1106,14 @@ main {
 
   .waitlist-card__description {
     font-size: 13px;
+  }
+
+  .waitlist-form__controls {
+    flex-direction: column;
+  }
+
+  .waitlist-form__submit {
+    width: 100%;
   }
 
   .site-footer__inner {

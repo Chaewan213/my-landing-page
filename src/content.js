@@ -22,7 +22,7 @@ const content = {
     title: ['목적지만 말하면,', '주차장 비교까지.'],
     description:
       '목적지를 입력하거나 음성으로 말해보세요. 운전 흐름을 방해하지 않고 근처 주차장의 가격과 주차 가능 대수를 비교할 수 있도록 도와드려요.',
-    cta: '이용 방법 보기',
+    cta: '대기자 등록하기',
     visual: {
       label: '파클리 주차 정보 미리보기',
       title: '목적지 주변 주차 정보',
@@ -106,9 +106,16 @@ const content = {
   waitlist: {
     id: 'waitlist',
     eyebrow: '대기자 등록',
-    title: '파클리의 대기자 등록을 준비하고 있어요.',
-    description: '현재는 서비스 소개 페이지입니다. 이메일 등록 기능은 아직 제공하지 않습니다.',
-    status: '대기자 등록 준비 중',
+    title: '파클리 대기자 명단에 등록하세요.',
+    description: '이메일을 등록하고 파클리 대기자 명단에 참여하세요.',
+    emailLabel: '이메일 주소',
+    emailPlaceholder: 'name@example.com',
+    submitLabel: '등록하기',
+    error: '올바른 이메일 주소를 입력해 주세요.',
+    done: '대기자 등록이 완료되었어요.',
+    readError: '이전에 등록한 이메일을 읽지 못했어요. 새로 등록하면 다시 저장합니다.',
+    storageError: '등록 정보를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.',
+    countLabel: '이 브라우저에서 등록된 대기자: {count}명',
   },
   footer: {
     description: '운전 흐름을 방해하지 않는 주차 검색, 파클리.',
